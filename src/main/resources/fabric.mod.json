@@ -43,6 +43,6 @@
     "minecraft": "${minecraft_dependency}",
     "malilib": "${malilib_dependency}",
     "conditional-mixin": ">=0.2.0",
-    "mixinextras": ">=0.3.0"
+    "mixinextras": ">=0.4.0"
   }
 }

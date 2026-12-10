@@ -136,7 +136,7 @@ dependencies {
 		include(autoImplementation(fabricApi.module("fabric-command-api-v${mcVersion >= 11900 ? 2 : 1}", project.fabric_api_version)))
 	}
 	include(autoImplementation("me.fallenbreath:conditional-mixin-fabric:${project.conditionalmixin_version}"))
-	if (mcVersion < 12005) {
+	if (mcVersion < 12102) {
 		include("io.github.llamalad7:mixinextras-fabric:${project.mixinextras_version}")
 	}
 
