@@ -163,7 +163,7 @@ jobs:
             - Built from: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
 
       - name: Publish Minecraft Mods
-        uses: Kira-NT/mc-publish@v3.3.1
+        uses: Kira-NT/mc-publish@v3.3.2
         with:
           modrinth-id: GBeCx05I  # https://modrinth.com/mod/tweakermore
           modrinth-token: ${{ secrets.MODRINTH_API_TOKEN }}
