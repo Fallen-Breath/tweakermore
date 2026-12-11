@@ -28,9 +28,14 @@ import me.fallenbreath.tweakermore.config.TweakerMoreConfigs;
 import me.fallenbreath.tweakermore.impl.mod_tweaks.serverDataSyncer.ServerDataSyncer;
 import me.fallenbreath.tweakermore.util.ModIds;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.core.HolderLookup;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
+
+//#if MC >= 26.4
+//$$ import net.minecraft.core.HolderGetter;
+//#else
+import net.minecraft.core.HolderLookup;
+//#endif
 
 @Restriction(require = @Condition(ModIds.litematica))
 @Mixin(InventoryUtils.class)
@@ -40,10 +45,21 @@ public abstract class InventoryUtilsMixin
 			method = "getTargetInventoryFromBlock",
 			at = @At(
 					value = "INVOKE",
+					//#if MC >= 26.4
+					//$$ target = "Lnet/minecraft/world/level/block/entity/BlockEntity;saveWithFullMetadata(Lnet/minecraft/core/HolderGetter$Provider;)Lnet/minecraft/nbt/CompoundTag;"
+					//#else
 					target = "Lnet/minecraft/world/level/block/entity/BlockEntity;saveWithFullMetadata(Lnet/minecraft/core/HolderLookup$Provider;)Lnet/minecraft/nbt/CompoundTag;"
+					//#endif
 			)
 	)
-	private static BlockEntity serverDataSyncer4InventoryOverlay_blockEntity(BlockEntity blockEntity, HolderLookup.Provider wrapperLookup)
+	private static BlockEntity serverDataSyncer4InventoryOverlay_blockEntity(
+			BlockEntity blockEntity,
+			//#if MC >= 26.4
+			//$$ HolderGetter.Provider wrapperLookup
+			//#else
+			HolderLookup.Provider wrapperLookup
+			//#endif
+	)
 	{
 		if (TweakerMoreConfigs.SERVER_DATA_SYNCER.getBooleanValue())
 		{

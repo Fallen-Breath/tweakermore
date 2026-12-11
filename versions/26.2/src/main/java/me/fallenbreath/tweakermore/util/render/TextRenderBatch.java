@@ -33,6 +33,11 @@ import java.util.List;
 //$$ import com.mojang.blaze3d.pipeline.RenderTarget;
 //$$ import com.mojang.renderpearl.api.commands.RenderPass;
 //$$ import net.minecraft.client.Minecraft;
+//#endif
+
+//#if MC >= 26.4
+//$$ import net.minecraft.client.renderer.RenderPassLayouts;
+//#elseif MC >= 26.3
 //$$ import java.util.Optional;
 //$$ import java.util.OptionalDouble;
 //#endif
@@ -183,8 +188,12 @@ public final class TextRenderBatch implements AutoCloseable
 			//$$ RenderTarget target = Minecraft.getInstance().gameRenderer.mainRenderTarget();
 			//$$ RenderPass renderPass = RenderSystem.getDevice().createCommandEncoder().createRenderPass(
 			//$$ 		() -> "TweakerMore Text",
+			//$$ 		//#if MC >= 26.4
+			//$$ 		//$$ RenderPassLayouts.COLOR_DEPTH, target.getColorTextureView(), target.getDepthTextureView()
+			//$$ 		//#else
 			//$$ 		target.getColorTextureView(), Optional.empty(),
 			//$$ 		target.getDepthTextureView(), OptionalDouble.empty()
+			//$$ 		//#endif
 			//$$ );
 			//$$ try (renderPass)
 			//$$ {

@@ -42,7 +42,9 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.phys.Vec3;
 
-//#if MC >= 12110
+//#if MC >= 26.4
+//$$ import net.minecraft.client.gui.GuiPipeline;
+//#elseif MC >= 12110
 //$$ import net.minecraft.client.renderer.RenderPipelines;
 //#else
 import me.fallenbreath.tweakermore.util.render.TweakerMoreRenderPipelines;
@@ -157,7 +159,9 @@ public class BeaconEffectRenderer extends CommonScannerInfoViewer
 			mrc.translate(0, ICON_SIZE * (-0.5 + kDeltaY), 0);
 
 			mrc.getGuiDrawer().blitSprite(
-					//#if MC >= 12110
+					//#if MC >= 26.4
+					//$$ GuiPipeline.TEXTURED,
+					//#elseif MC >= 12110
 					//$$ RenderPipelines.GUI_TEXTURED,
 					//#else
 					TweakerMoreRenderPipelines.GUI_TEXTURED_NO_DEPTH_TEST,

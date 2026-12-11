@@ -21,13 +21,24 @@
 package me.fallenbreath.tweakermore.mixins.tweaks.features.copyItemData;
 
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.world.inventory.Slot;
 import org.spongepowered.asm.mixin.Mixin;
+
+//#if MC >= 26.4
+//$$ import net.minecraft.client.gui.components.inventory.SlotWidget;
+//$$ import org.spongepowered.asm.mixin.gen.Invoker;
+//#else
+import net.minecraft.world.inventory.Slot;
 import org.spongepowered.asm.mixin.gen.Accessor;
+//#endif
 
 @Mixin(AbstractContainerScreen.class)
 public interface ContainerScreenAccessor
 {
+	//#if MC >= 26.4
+	//$$ @Invoker("getHoveredSlot")
+	//$$ SlotWidget invokeGetHoveredSlot();
+	//#else
 	@Accessor("hoveredSlot")
 	Slot getFocusedSlot();
+	//#endif
 }

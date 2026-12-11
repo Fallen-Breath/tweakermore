@@ -56,7 +56,9 @@ public abstract class PlayerTabOverlayMixin
 	private RenderUtils.Scaler playerListScaler$TKM = null;
 
 	@Inject(
-			//#if MC >= 26.1
+			//#if MC >= 26.4
+			//$$ method = "extractContents",
+			//#elseif MC >= 26.1
 			//$$ method = "extractRenderState",
 			//#else
 			method = "render",
@@ -98,7 +100,9 @@ public abstract class PlayerTabOverlayMixin
 	}
 
 	@Inject(
-			//#if MC >= 26.1
+			//#if MC >= 26.4
+			//$$ method = "extractContents",
+			//#elseif MC >= 26.1
 			//$$ method = "extractRenderState",
 			//#else
 			method = "render",

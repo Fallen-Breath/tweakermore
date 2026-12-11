@@ -20,8 +20,6 @@
 
 package me.fallenbreath.tweakermore.impl.mod_tweaks.lmRemoveEntityCommand;
 
-import com.mojang.brigadier.ParseResults;
-import com.mojang.brigadier.tree.CommandNode;
 import fi.dy.masa.malilib.config.options.ConfigString;
 import fi.dy.masa.malilib.gui.Message;
 import fi.dy.masa.malilib.util.InfoUtils;
@@ -30,10 +28,17 @@ import me.fallenbreath.tweakermore.config.TweakerMoreConfigs;
 import me.fallenbreath.tweakermore.config.options.listentries.LitematicaRemoveEntityCommandPolicy;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientPacketListener;
-import net.minecraft.commands.SharedSuggestionProvider;
 
 import java.util.Collections;
 import java.util.Optional;
+
+//#if MC >= 26.4
+//$$ import me.fallenbreath.tweakermore.mixins.tweaks.mod_tweaks.lmRemoveEntityCommand.CommandBoxAccessor;
+//$$ import net.minecraft.commands.suggestions.SuggestionContext;
+//#elseif MC < 1.21.6
+import com.mojang.brigadier.tree.CommandNode;
+import net.minecraft.commands.SharedSuggestionProvider;
+//#endif
 
 public class LitematicaRemoveEntityCommandOverrider
 {
@@ -62,12 +67,15 @@ public class LitematicaRemoveEntityCommandOverrider
 		ClientPacketListener networkHandler = Minecraft.getInstance().getConnection();
 		if (networkHandler != null)
 		{
-			//#if MC >= 12106
-			//$$ var node =  // the type is CommandNode<ClientCommandSource>
+			//#if MC >= 26.4
+			//$$ @SuppressWarnings("unchecked")
+			//$$ var commands = (CommandBoxAccessor<SuggestionContext>)networkHandler.commandSuggestions();
+			//$$ var node = commands.getDispatcher$TKM().findNode(Collections.singleton(command));
+			//#elseif MC >= 1.21.6
+			//$$ var node = networkHandler.getCommands().findNode(Collections.singleton(command));
 			//#else
-			CommandNode<SharedSuggestionProvider> node =
+			CommandNode<SharedSuggestionProvider> node = networkHandler.getCommands().findNode(Collections.singleton(command));
 			//#endif
-					networkHandler.getCommands().findNode(Collections.singleton(command));
 			return Optional.of(node != null && node.canUse(networkHandler.getSuggestionsProvider()));
 		}
 		return Optional.empty();

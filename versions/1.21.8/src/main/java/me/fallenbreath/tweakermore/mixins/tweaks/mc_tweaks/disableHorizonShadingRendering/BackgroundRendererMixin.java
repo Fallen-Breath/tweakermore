@@ -44,7 +44,11 @@ public abstract class BackgroundRendererMixin
 			),
 			at = @At(
 					value = "INVOKE",
+					//#if MC >= 26.4
+					//$$ target = "Ljava/lang/Math;clamp(FFF)F",
+					//#else
 					target = "Lnet/minecraft/util/Mth;clamp(FFF)F",
+					//#endif
 					ordinal = 0
 			)
 	)

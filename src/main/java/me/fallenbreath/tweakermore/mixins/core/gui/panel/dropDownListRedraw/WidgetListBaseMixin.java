@@ -93,14 +93,21 @@ public abstract class WidgetListBaseMixin<TYPE, WIDGET extends WidgetListEntryBa
 			//#elseif MC >= 11600
 			//$$ PoseStack matrixStackOrDrawContext,
 			//#endif
-			int mouseX, int mouseY, float partialTicks, CallbackInfo ci
+			//#if MC < 26.4
+			int mouseX, int mouseY, float partialTicks,
+			//#endif
+			CallbackInfo ci
 	)
 	{
 		this.drawTweakerMoreConfigGuiDropDownListAgain(
 				//#if MC >= 11600
 				//$$ matrixStackOrDrawContext,
 				//#endif
+				//#if MC >= 26.4
+				//$$ matrixStackOrDrawContext.mouseX(), matrixStackOrDrawContext.mouseY()
+				//#else
 				mouseX, mouseY
+				//#endif
 		);
 	}
 

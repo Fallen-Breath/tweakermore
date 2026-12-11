@@ -20,7 +20,6 @@
 
 package me.fallenbreath.tweakermore.impl.features.infoView.commandBlock;
 
-import com.mojang.brigadier.ParseResults;
 import com.mojang.brigadier.StringReader;
 import me.fallenbreath.tweakermore.config.TweakerMoreConfigs;
 import me.fallenbreath.tweakermore.impl.features.infoView.CommonScannerInfoViewer;
@@ -34,11 +33,15 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.CommandBlockEntity;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.network.chat.Component;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BaseCommandBlock;
+
+//#if MC < 1.21.6
+import com.mojang.brigadier.ParseResults;
+import net.minecraft.commands.SharedSuggestionProvider;
+//#endif
 
 //#if MC >= 11600
 //$$ import me.fallenbreath.tweakermore.util.render.TextRenderingUtil;
@@ -93,14 +96,13 @@ public class CommandBlockContentRenderer extends CommonScannerInfoViewer
 		{
 			stringReader.read();
 		}
-		//#if MC >= 12106
-		//$$ var parse =  // the type is ParseResults<ClientCommandSource>
+		//#if MC >= 26.4
+		//$$ var parse = player.connection.commandSuggestions().parse(stringReader, player.connection.getSuggestionsProvider()).parseResults();
+		//#elseif MC >= 1.21.6
+		//$$ var parse = player.connection.getCommands().parse(stringReader, player.connection.getSuggestionsProvider());
 		//#else
-		ParseResults<SharedSuggestionProvider> parse =
+		ParseResults<SharedSuggestionProvider> parse = player.connection.getCommands().parse(stringReader, player.connection.getSuggestionsProvider());
 		//#endif
-				player.connection.getCommands().parse(
-						stringReader, player.connection.getSuggestionsProvider()
-				);
 
 		// trim command
 		String trimmedCommand = TextRenderingUtil.trim(command, MAX_WIDTH);

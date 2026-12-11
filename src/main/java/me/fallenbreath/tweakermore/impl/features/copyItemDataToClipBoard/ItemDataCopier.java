@@ -53,7 +53,12 @@ public class ItemDataCopier
 		Screen screen = GameUtils.getCurrentMinecraftScreen(mc);
 		if (screen instanceof AbstractContainerScreen)
 		{
+			//#if MC >= 26.4
+			//$$ var widget = ((ContainerScreenAccessor)screen).invokeGetHoveredSlot();
+			//$$ Slot slot = widget != null ? widget.slot() : null;
+			//#else
 			Slot slot = ((ContainerScreenAccessor)screen).getFocusedSlot();
+			//#endif
 			if (slot != null && slot.hasItem() && mc.level != null)
 			{
 				ItemStack itemStack = slot.getItem();

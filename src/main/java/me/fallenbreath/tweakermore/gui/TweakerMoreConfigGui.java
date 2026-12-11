@@ -30,6 +30,7 @@ import fi.dy.masa.malilib.gui.GuiConfigsBase;
 import fi.dy.masa.malilib.gui.GuiTextFieldGeneric;
 import fi.dy.masa.malilib.gui.button.ButtonGeneric;
 import fi.dy.masa.malilib.gui.button.ConfigButtonKeybind;
+import fi.dy.masa.malilib.gui.button.IButtonActionListener;
 import fi.dy.masa.malilib.gui.widgets.WidgetBase;
 import fi.dy.masa.malilib.gui.widgets.WidgetSearchBar;
 import fi.dy.masa.malilib.gui.widgets.WidgetSearchBarConfigs;
@@ -45,7 +46,6 @@ import me.fallenbreath.tweakermore.mixins.core.gui.access.WidgetSearchBarConfigs
 import me.fallenbreath.tweakermore.util.FabricUtils;
 import me.fallenbreath.tweakermore.util.JsonSaveAble;
 import me.fallenbreath.tweakermore.util.render.RenderUtils;
-import net.minecraft.util.Mth;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.*;
@@ -54,6 +54,12 @@ import java.util.function.Consumer;
 import java.util.function.Supplier;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
+
+//#if MC >= 26.4
+//$$ import static java.lang.Math.clamp;
+//#else
+import static net.minecraft.util.Mth.clamp;
+//#endif
 
 //#if MC >= 12111
 //$$ import fi.dy.masa.malilib.render.GuiContext;
@@ -250,7 +256,8 @@ public class TweakerMoreConfigGui extends GuiConfigsBase
 		ButtonGeneric button = new ButtonGeneric(x, y, -1, 20, category.getDisplayName());
 		button.setEnabled(SETTING.category != category);
 		button.setHoverStrings(category.getDescription());
-		this.addButton(button, (b, mb) -> this.setDisplayParameter(SETTING.category, category, () -> SETTING.category = category, false));
+		IButtonActionListener listener = (b, mb) -> this.setDisplayParameter(SETTING.category, category, () -> SETTING.category = category, false);
+		this.addButton(button, listener);
 		return button.getWidth() + 2;
 	}
 
@@ -367,7 +374,10 @@ public class TweakerMoreConfigGui extends GuiConfigsBase
 				//#if MC >= 12106
 				//$$ matrixStackOrDrawContext,
 				//#endif
-				mouseX, mouseY, widget.isMouseOver(mouseX, mouseY)
+				//#if MC < 26.4
+				mouseX, mouseY,
+				//#endif
+				widget.isMouseOver(mouseX, mouseY)
 				//#if 11600 <= MC && MC < 12106
 				//$$ , matrixStackOrDrawContext
 				//#endif
@@ -386,11 +396,11 @@ public class TweakerMoreConfigGui extends GuiConfigsBase
 		//#endif
 
 		// tweak label width first, to make sure the panel is not too close or too far from the label
-		labelWidth = Mth.clamp(guiWidth - panelWidth, maxTextWidth - 5, maxTextWidth + 100);
+		labelWidth = clamp(guiWidth - panelWidth, maxTextWidth - 5, maxTextWidth + 100);
 		// decrease the panel width if space is not enough
-		panelWidth = Mth.clamp(guiWidth - labelWidth, 100, panelWidth);
+		panelWidth = clamp(guiWidth - labelWidth, 100, panelWidth);
 		// decrease the label width for a bit if space is still way not enough (the label text might overlap with the panel now)
-		labelWidth = Mth.clamp(guiWidth - panelWidth + 25, labelWidth - Math.max((int)(maxTextWidth * 0.4), 30), labelWidth);
+		labelWidth = clamp(guiWidth - panelWidth + 25, labelWidth - Math.max((int)(maxTextWidth * 0.4), 30), labelWidth);
 
 		// just in case
 		labelWidth = Math.max(labelWidth, 0);

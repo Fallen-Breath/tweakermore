@@ -42,7 +42,6 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -50,6 +49,12 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
+//#if MC >= 26.4
+//$$ import static java.lang.Math.clamp;
+//#else
+import static net.minecraft.util.Mth.clamp;
+//#endif
 
 //#if MC >= 12100
 //$$ import fi.dy.masa.malilib.util.game.BlockUtils;
@@ -147,7 +152,7 @@ public abstract class PlacementTweaksMixin
 			posIn = posIn.relative(sideIn.getOpposite());
 		}
 
-		final int afterClickerClickCount = Mth.clamp(Configs.Generic.AFTER_CLICKER_CLICK_COUNT.getIntegerValue(), 0, 32);
+		final int afterClickerClickCount = clamp(Configs.Generic.AFTER_CLICKER_CLICK_COUNT.getIntegerValue(), 0, 32);
 
 		Direction facing = sideIn;
 		boolean flexible = FeatureToggle.TWEAK_FLEXIBLE_BLOCK_PLACEMENT.getBooleanValue();

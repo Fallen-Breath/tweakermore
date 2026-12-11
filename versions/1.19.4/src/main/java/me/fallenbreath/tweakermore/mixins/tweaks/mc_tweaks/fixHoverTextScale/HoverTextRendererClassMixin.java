@@ -22,7 +22,6 @@ package me.fallenbreath.tweakermore.mixins.tweaks.mc_tweaks.fixHoverTextScale;
 
 import me.fallenbreath.tweakermore.impl.mc_tweaks.fixHoverTextScale.ScaleableHoverTextRenderer;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipPositioner;
-import net.minecraft.util.Mth;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector2i;
 import org.spongepowered.asm.mixin.Mixin;
@@ -32,6 +31,12 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+//#if MC >= 26.4
+//$$ import static java.lang.Math.clamp;
+//#else
+import static net.minecraft.util.Mth.clamp;
+//#endif
 
 //#if MC >= 26.1
 //$$ import org.joml.Matrix3x2fStack;
@@ -76,7 +81,7 @@ public abstract class HoverTextRendererClassMixin implements ScaleableHoverTextR
 	{
 		if (scale != null)
 		{
-			this.hoverTextScale = Mth.clamp(scale, 0.01, 1);
+			this.hoverTextScale = clamp(scale, 0.01, 1);
 		}
 		else
 		{

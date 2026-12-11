@@ -26,7 +26,6 @@ import me.fallenbreath.tweakermore.util.render.RenderUtils;
 import me.fallenbreath.tweakermore.util.render.context.GuiRenderContext;
 import me.fallenbreath.tweakermore.util.render.context.RenderContext;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.util.Mth;
@@ -144,7 +143,7 @@ public class ShulkerBoxItemContentHintRenderer
 		}
 
 		GuiQuadDrawer drawer = (x_, y_, width_, height_, color_) -> {
-			renderContext.getGuiDrawer().fill(RenderPipelines.GUI, x_, y_, x_ + width_, y_ + height_, color_ | 0xFF000000);
+			renderContext.getGuiDrawer().fill(x_, y_, x_ + width_, y_ + height_, color_ | 0xFF000000);
 		};
 
 		drawer.draw( x, y, WIDTH, HEIGHT, 0x040404);

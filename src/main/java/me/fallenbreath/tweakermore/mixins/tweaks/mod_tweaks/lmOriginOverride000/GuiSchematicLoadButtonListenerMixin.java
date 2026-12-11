@@ -27,14 +27,22 @@ import me.fallenbreath.tweakermore.util.ModIds;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+//#if MC >= 26.4
+//$$ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+//#else
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+//#endif
 
 @Restriction(require = @Condition(ModIds.litematica))
 @Mixin(targets = "fi.dy.masa.litematica.gui.GuiSchematicLoad$ButtonListener")
 public abstract class GuiSchematicLoadButtonListenerMixin
 {
 	@Inject(
+			//#if MC >= 26.4
+			//$$ method = "handleAction",
+			//#else
 			method = "actionPerformedWithButton",
+			//#endif
 			at = @At(
 					value = "INVOKE",
 					target = "Lfi/dy/masa/litematica/data/DataManager;getSchematicPlacementManager()Lfi/dy/masa/litematica/schematic/placement/SchematicPlacementManager;",
@@ -42,7 +50,13 @@ public abstract class GuiSchematicLoadButtonListenerMixin
 			),
 			remap = false
 	)
-	private void lmOriginOverride000_getReadyToSetOriginTo000(CallbackInfo ci)
+	private void lmOriginOverride000_getReadyToSetOriginTo000(
+			//#if MC >= 26.4
+			//$$ CallbackInfoReturnable<Boolean> cir
+			//#else
+			CallbackInfo ci
+			//#endif
+	)
 	{
 		LitematicaOriginOverrideGlobals.IS_USER_LOADING_SCHEMATIC.set(true);
 	}

@@ -185,7 +185,7 @@ public abstract class WidgetListConfigOptionMixin extends WidgetConfigOptionBase
 				StringUtils.translate("tweakermore.gui.trigger_button.text"),
 				StringUtils.translate("tweakermore.gui.trigger_button.hover", config.getName())
 		);
-		this.addButton(triggerButton, (button, mouseButton) -> {
+		IButtonActionListener triggerListener = (button, mouseButton) -> {
 			IHotkeyCallback callback = ((KeybindMultiAccessor)keybind).getCallback$TKM();
 			if (callback == null)
 			{
@@ -204,7 +204,8 @@ public abstract class WidgetListConfigOptionMixin extends WidgetConfigOptionBase
 			{
 				((TweakerMoreIConfigBase)config).updateStatisticOnUse();
 			}
-		});
+		};
+		this.addButton(triggerButton, triggerListener);
 
 		x += triggerBtnWidth + 2;
 		configWidth -= triggerBtnWidth + 2 + 22;

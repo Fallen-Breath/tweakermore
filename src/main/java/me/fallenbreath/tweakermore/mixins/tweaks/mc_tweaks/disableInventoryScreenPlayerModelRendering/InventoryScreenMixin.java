@@ -24,9 +24,14 @@ import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import me.fallenbreath.tweakermore.config.TweakerMoreConfigs;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
-import net.minecraft.world.entity.LivingEntity;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
+
+//#if MC >= 26.4
+//$$ import net.minecraft.world.entity.Entity;
+//#else
+import net.minecraft.world.entity.LivingEntity;
+//#endif
 
 //#if MC >= 1.21.11
 //$$ import net.minecraft.client.gui.screens.inventory.AbstractMountInventoryScreen;
@@ -59,7 +64,9 @@ public abstract class InventoryScreenMixin
 			//#endif
 			at = @At(
 					value = "INVOKE",
-					//#if MC >= 26.1
+					//#if MC >= 26.4
+					//$$ target = "Lnet/minecraft/client/gui/screens/social/EntityPortraitWidget;extractEntityInInventoryFollowsMouse(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIIIFFLnet/minecraft/world/entity/Entity;)V"
+					//#elseif MC >= 26.1
 					//$$ target = "Lnet/minecraft/client/gui/screens/inventory/InventoryScreen;extractEntityInInventoryFollowsMouse(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIIIIFFFLnet/minecraft/world/entity/LivingEntity;)V"
 					//#elseif MC >= 12002
 					//$$ target = "Lnet/minecraft/client/gui/screens/inventory/InventoryScreen;renderEntityInInventoryFollowsMouse(Lnet/minecraft/client/gui/GuiGraphics;IIIIIFFFLnet/minecraft/world/entity/LivingEntity;)V"
@@ -79,12 +86,13 @@ public abstract class InventoryScreenMixin
 			//$$ PoseStack matrixStack,
 			//#endif
 
-			//#if MC >= 12002
-			//$$ int x1, int y1, int x2, int y2, int size, float f,
+			//#if MC >= 26.4
+			//$$ int x1, int y1, int x2, int y2, float size, float offsetY, Entity entity
+			//#elseif MC >= 12002
+			//$$ int x1, int y1, int x2, int y2, int size, float f, float mouseX, float mouseY, LivingEntity entity
 			//#else
-			int x, int y, int size,
+			int x, int y, int size, float mouseX, float mouseY, LivingEntity entity
 			//#endif
-			float mouseX, float mouseY, LivingEntity entity
 	)
 	{
 		return !TweakerMoreConfigs.DISABLE_INVENTORY_SCREEN_PLAYER_MODEL_RENDERING.getBooleanValue();

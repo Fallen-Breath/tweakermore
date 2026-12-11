@@ -27,6 +27,10 @@ import fi.dy.masa.malilib.gui.button.ConfigButtonKeybind;
 import fi.dy.masa.malilib.gui.interfaces.IKeybindConfigGui;
 import fi.dy.masa.malilib.hotkeys.IHotkey;
 
+//#if MC >= 26.4
+//$$ import com.mojang.blaze3d.platform.InputConstants;
+//#endif
+
 /**
  * Stolen from malilib 1.18 v0.11.4
  * original name: HotkeyedBooleanResetListener
@@ -50,12 +54,26 @@ public class HotkeyedResetListener extends ConfigOptionChangeListenerKeybind
 	}
 
 	@Override
+	//#if MC >= 26.4
+	//$$ public boolean handleAction(ButtonBase button, int mouseButton)
+	//$$ {
+	//$$ 	if (mouseButton != InputConstants.MOUSE_BUTTON_LEFT)
+	//$$ 	{
+	//$$ 		return false;
+	//$$ 	}
+	//$$ 	this.config.resetToDefault();
+	//$$ 	this.host.getButtonPressListener().handleAction(button, mouseButton);
+	//$$ 	this.updateButtons();
+	//$$ 	return true;
+	//$$ }
+	//#else
 	public void actionPerformedWithButton(ButtonBase button, int mouseButton)
 	{
 		this.config.resetToDefault();
 		this.host.getButtonPressListener().actionPerformedWithButton(button, mouseButton);
 		this.updateButtons();
 	}
+	//#endif
 
 	@Override
 	public void updateButtons()

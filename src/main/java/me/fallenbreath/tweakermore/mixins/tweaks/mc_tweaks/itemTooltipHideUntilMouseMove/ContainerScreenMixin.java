@@ -30,7 +30,9 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-//#if MC >= 11600
+//#if MC >= 26.4
+//$$ import net.minecraft.client.gui.GuiGraphicsExtractor;
+//#elseif MC >= 11600
 //$$ import org.spongepowered.asm.mixin.injection.Coerce;
 //#endif
 
@@ -47,40 +49,54 @@ public abstract class ContainerScreenMixin implements ContainerScreenWithToolTip
 	}
 
 	@Inject(
-			//#if MC >= 26.1
+			//#if MC >= 26.4
+			//$$ method = "extractContents",
+			//#elseif MC >= 26.1
 			//$$ method = "extractTooltip",
 			//#else
 			method = "renderTooltip",
 			//#endif
-			at = @At("HEAD"),
-			cancellable = true
+			//#if MC < 26.4
+			cancellable = true,
+			//#endif
+			at = @At("HEAD")
 	)
 	private void itemTooltipHideUntilMouseMove_impl(
-			//#if MC >= 11600
-			//$$ @Coerce Object whatever,
+			//#if MC >= 26.4
+			//$$ GuiGraphicsExtractor graphics,
+			//#elseif MC >= 11600
+			//$$ @Coerce Object whatever, int mouseX, int mouseY,
+			//#else
+			int mouseX, int mouseY,
 			//#endif
-			int mouseX, int mouseY, CallbackInfo ci
+			CallbackInfo ci
 	)
 	{
 		if (TweakerMoreConfigs.ITEM_TOOLTIP_HIDE_UNTIL_MOUSE_MOVE.getBooleanValue())
 		{
+			//#if MC >= 26.4
+			//$$ int mouseX = graphics.mouseX();
+			//$$ int mouseY = graphics.mouseY();
+			//#endif
 			if (this.tooltipHideHelper$TKM == null)
 			{
 				this.tooltipHideHelper$TKM = new ItemTooltipHideUntilMouseMoveHelper(mouseX, mouseY);
 			}
-			if (tooltipHideHelper$TKM.mouseHasMoved)
+			if (this.tooltipHideHelper$TKM.mouseHasMoved)
 			{
 				return;
 			}
 
-			if (this.tooltipHideHelper$TKM.mouseHasNotMoved(mouseX, mouseY))
-			{
-				ci.cancel();
-			}
-			else
+			if (!this.tooltipHideHelper$TKM.mouseHasNotMoved(mouseX, mouseY))
 			{
 				this.tooltipHideHelper$TKM.mouseHasMoved = true;
 			}
+			//#if MC < 26.4
+			else
+			{
+				ci.cancel();
+			}
+			//#endif
 		}
 	}
 }

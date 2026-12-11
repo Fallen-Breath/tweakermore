@@ -24,9 +24,9 @@ import com.mojang.brigadier.ParseResults;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Invoker;
 
-//#if MC >= 12106
+//#if 1.21.6 <= MC && MC < 26.4
 //$$ import net.minecraft.client.multiplayer.ClientSuggestionProvider;
-//#else
+//#elseif MC < 1.21.6
 import net.minecraft.commands.SharedSuggestionProvider;
 //#endif
 
@@ -62,7 +62,9 @@ public interface CommandSuggestorAccessor
 	String
 	//#endif
 	invokeHighlight(
-			//#if MC >= 12106
+			//#if MC >= 26.4
+			//$$ ParseResults<?> parse,
+			//#elseif MC >= 12106
 			//$$ ParseResults<ClientSuggestionProvider> parse,
 			//#else
 			ParseResults<SharedSuggestionProvider> parse,

@@ -151,7 +151,16 @@ public class SelectorDropDownList<T extends IStringValue> extends WidgetDropDown
 	 * Hover text rendering logic reference: {@link fi.dy.masa.malilib.gui.button.ButtonBase#postRenderHovered}
 	 */
 	@Override
-	//#if MC >= 12106
+	//#if MC >= 26.4
+	//$$ public void postRenderHovered(GuiContext drawContext, boolean selected)
+	//$$ {
+	//$$ 	super.postRenderHovered(drawContext, selected);
+	//$$ 	if (this.hoverText != null && this.isMouseOver(drawContext.mouseX(), drawContext.mouseY()) && !this.isOpen)
+	//$$ 	{
+	//$$ 		drawContext.drawHoverTextAtMouse(Collections.singletonList(this.hoverText.getStringValue()));
+	//$$ 	}
+	//$$ }
+	//#elseif MC >= 12106
 	//$$ //#if MC >= 12111
 	//$$ //$$ public void postRenderHovered(GuiContext drawContext, int mouseX, int mouseY, boolean selected)
 	//$$ //#else

@@ -52,7 +52,11 @@ public abstract class MerchantScreenWidgetButtonPageMixin extends Button
 	MerchantScreen field_19166;
 	//#endif
 
+	//#if MC >= 26.4
+	//$$ @Shadow @Final private MerchantOffer offer;
+	//#else
 	@Shadow @Final int index;
+	//#endif
 
 	public MerchantScreenWidgetButtonPageMixin(
 			int x, int y, int width, int height,
@@ -77,7 +81,9 @@ public abstract class MerchantScreenWidgetButtonPageMixin extends Button
 	}
 
 	@Inject(
-			//#if MC >= 26.1
+			//#if MC >= 26.4
+			//$$ method = "extractTooltip",
+			//#elseif MC >= 26.1
 			//$$ method = "extractToolTip",
 			//#else
 			method = "renderToolTip",
@@ -99,11 +105,18 @@ public abstract class MerchantScreenWidgetButtonPageMixin extends Button
 			//#elseif MC >= 11600
 			//$$ PoseStack matrices,
 			//#endif
-			int mouseX, int mouseY, CallbackInfo ci
+			//#if MC < 26.4
+			int mouseX, int mouseY,
+			//#endif
+			CallbackInfo ci
 	)
 	{
 		if (TweakerMoreConfigs.VILLAGER_OFFER_USES_DISPLAY.getBooleanValue())
 		{
+			//#if MC >= 26.4
+			//$$ int mouseX = context.mouseX();
+			//$$ int mouseY = context.mouseY();
+			//#endif
 			int x =
 					//#if MC >= 11903
 					//$$ this.getX();
@@ -118,7 +131,11 @@ public abstract class MerchantScreenWidgetButtonPageMixin extends Button
 				MerchantScreen merchantScreen = this.field_19166;
 				//#endif
 
+				//#if MC >= 26.4
+				//$$ MerchantOffer offer = this.offer;
+				//#else
 				MerchantOffer offer = merchantScreen.getMenu().getOffers().get(this.index + ((MerchantScreenAccessor)merchantScreen).getIndexStartOffset());
+				//#endif
 
 				String text = String.format("%d / %d", offer.getUses(), offer.getMaxUses());
 

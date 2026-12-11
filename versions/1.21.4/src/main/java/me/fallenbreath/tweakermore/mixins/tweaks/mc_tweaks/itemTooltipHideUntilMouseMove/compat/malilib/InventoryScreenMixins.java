@@ -30,6 +30,10 @@ import me.fallenbreath.tweakermore.impl.mc_tweaks.itemTooltipHideUntilMouseMove.
 import me.fallenbreath.tweakermore.impl.mc_tweaks.itemTooltipHideUntilMouseMove.MalilibRenderTooltipLastCancelHelper;
 import me.fallenbreath.tweakermore.util.ModIds;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
+
+//#if MC >= 26.4
+//$$ import net.minecraft.client.gui.GuiGraphicsExtractor;
+//#endif
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -56,7 +60,9 @@ public abstract class InventoryScreenMixins
 	public static abstract class Start
 	{
 		@Inject(
-				//#if MC >= 26.1
+				//#if MC >= 26.4
+				//$$ method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V",
+				//#elseif MC >= 26.1
 				//$$ method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V",
 				//#else
 				method = "render",
@@ -65,8 +71,12 @@ public abstract class InventoryScreenMixins
 		)
 		private void itemTooltipHideUntilMouseMove_malilibHackBegin(
 				CallbackInfo ci,
+				//#if MC >= 26.4
+				//$$ @Local(argsOnly = true) GuiGraphicsExtractor graphics,
+				//#else
 				@Local(ordinal = 0, argsOnly = true) int mouseX,
 				@Local(ordinal = 1, argsOnly = true) int mouseY,
+				//#endif
 				@Share(value = "flagSet", namespace = SHARE_NS) LocalBooleanRef flagSet
 		)
 		{
@@ -76,7 +86,11 @@ public abstract class InventoryScreenMixins
 				if (self instanceof ContainerScreenWithToolTipHideHelper withHelper)
 				{
 					var helper = withHelper.getToolTipHideHelper$TKM();
+					//#if MC >= 26.4
+					//$$ if (helper != null && helper.shouldHide(graphics.mouseX(), graphics.mouseY()))
+					//#else
 					if (helper != null && helper.shouldHide(mouseX, mouseY))
+					//#endif
 					{
 						MalilibRenderTooltipLastCancelHelper.shouldCancel.set(true);
 						flagSet.set(true);
@@ -91,7 +105,9 @@ public abstract class InventoryScreenMixins
 	public static abstract class End
 	{
 		@Inject(
-				//#if MC >= 26.1
+				//#if MC >= 26.4
+				//$$ method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V",
+				//#elseif MC >= 26.1
 				//$$ method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V",
 				//#else
 				method = "render",
