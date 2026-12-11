@@ -46,6 +46,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 //$$ import com.llamalad7.mixinextras.sugar.Local;
 //#endif
 
+/**
+ * mc >= 26.4: subproject 26.4
+ * mc <  26.4: subproject 1.15.2 (main project)  <--------
+ */
 @Mixin(DebugScreenOverlay.class)
 public abstract class DebugHudMixin
 {

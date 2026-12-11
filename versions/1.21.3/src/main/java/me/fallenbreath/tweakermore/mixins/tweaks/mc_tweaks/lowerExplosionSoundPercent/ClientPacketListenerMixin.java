@@ -30,7 +30,11 @@ import org.spongepowered.asm.mixin.injection.ModifyArg;
 public abstract class ClientPacketListenerMixin
 {
 	@ModifyArg(
+			//#if MC >= 26.4
+			//$$ method = "lambda$handleExplosion$0",
+			//#else
 			method = "handleExplosion",
+			//#endif
 			at = @At(
 					value = "INVOKE",
 					target = "Lnet/minecraft/client/multiplayer/ClientLevel;playLocalSound(DDDLnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FFZ)V"

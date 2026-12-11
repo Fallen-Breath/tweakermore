@@ -20,7 +20,10 @@
 
 package me.fallenbreath.tweakermore.mixins.tweaks.mc_tweaks.disableDarkSkyRendering;
 
+import me.fallenbreath.conditionalmixin.api.annotation.Condition;
+import me.fallenbreath.conditionalmixin.api.annotation.Restriction;
 import me.fallenbreath.tweakermore.config.TweakerMoreConfigs;
+import me.fallenbreath.tweakermore.util.ModIds;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -32,6 +35,11 @@ import net.minecraft.client.multiplayer.ClientLevel;
 //$$ import net.minecraft.world.level.Level;
 //#endif
 
+/**
+ * mc >= 26.4: subproject 26.4
+ * mc <  26.4: subproject 1.15.2 (main project)  <--------
+ */
+@Restriction(require = @Condition(value = ModIds.minecraft, versionPredicates = "<26.4"))
 @Mixin(
 		//#if MC >= 11600
 		//$$ ClientLevel.ClientLevelData.class
@@ -52,7 +60,7 @@ public abstract class ClientWorldMixin
 			at = @At("HEAD"),
 			cancellable = true
 	)
-	private void disableDarkSkyRendering(CallbackInfoReturnable<Double> cir)
+	private void disableDarkSkyRendering_impl(CallbackInfoReturnable<Double> cir)
 	{
 		if (TweakerMoreConfigs.DISABLE_DARK_SKY_RENDERING.getBooleanValue())
 		{

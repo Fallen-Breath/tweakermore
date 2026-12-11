@@ -48,7 +48,9 @@ public abstract class BackgroundRendererMixin
 			//#endif
 			at = @At(
 					value = "INVOKE",
-					//#if MC >= 11700
+					//#if MC >= 26.4
+					//$$ target = "Lnet/minecraft/client/Camera;getFogType()Lnet/minecraft/world/level/material/FogType;"
+					//#elseif MC >= 11700
 					//$$ target = "Lnet/minecraft/client/Camera;getFluidInCamera()Lnet/minecraft/world/level/material/FogType;"
 					//#else
 					target = "Lnet/minecraft/client/Camera;getFluidInCamera()Lnet/minecraft/world/level/material/FluidState;"
