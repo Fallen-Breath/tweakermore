@@ -20,24 +20,21 @@
 
 package me.fallenbreath.tweakermore.mixins.tweaks.mod_tweaks.lmOriginOverride000;
 
+import fi.dy.masa.litematica.schematic.LitematicaSchematic;
 import me.fallenbreath.conditionalmixin.api.annotation.Condition;
 import me.fallenbreath.conditionalmixin.api.annotation.Restriction;
 import me.fallenbreath.tweakermore.impl.mod_tweaks.lmOriginOverride000.LitematicaOriginOverrideGlobals;
 import me.fallenbreath.tweakermore.util.ModIds;
+import net.minecraft.core.BlockPos;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-//#if MC >= 26.4
-//$$ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-//#else
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-//#endif
+import org.spongepowered.asm.mixin.injection.ModifyArg;
 
 @Restriction(require = @Condition(ModIds.litematica))
 @Mixin(targets = "fi.dy.masa.litematica.gui.widgets.WidgetSchematicEntry$ButtonListener")
 public abstract class WidgetSchematicEntryButtonListenerMixin
 {
-	@Inject(
+	@ModifyArg(
 			//#if MC >= 26.4
 			//$$ method = "handleAction",
 			//#else
@@ -45,19 +42,14 @@ public abstract class WidgetSchematicEntryButtonListenerMixin
 			//#endif
 			at = @At(
 					value = "INVOKE",
-					target = "Lfi/dy/masa/litematica/data/DataManager;getSchematicPlacementManager()Lfi/dy/masa/litematica/schematic/placement/SchematicPlacementManager;",
-					remap = false
+					target = "Lfi/dy/masa/litematica/schematic/placement/SchematicPlacement;createFor(Lfi/dy/masa/litematica/schematic/LitematicaSchematic;Lnet/minecraft/core/BlockPos;Ljava/lang/String;ZZ)Lfi/dy/masa/litematica/schematic/placement/SchematicPlacement;",
+					remap = true
 			),
+			index = 1,
 			remap = false
 	)
-	private void lmOriginOverride000_getReadyToSetOriginTo000(
-			//#if MC >= 26.4
-			//$$ CallbackInfoReturnable<Boolean> cir
-			//#else
-			CallbackInfo ci
-			//#endif
-	)
+	private BlockPos lmOriginOverride000_modifyPlacementOrigin(LitematicaSchematic schematic, BlockPos origin, String name, boolean enabled, boolean enableRender)
 	{
-		LitematicaOriginOverrideGlobals.IS_USER_LOADING_SCHEMATIC.set(true);
+		return LitematicaOriginOverrideGlobals.getPlacementOrigin(schematic, origin);
 	}
 }

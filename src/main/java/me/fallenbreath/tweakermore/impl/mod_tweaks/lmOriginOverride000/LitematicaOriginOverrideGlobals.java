@@ -20,6 +20,10 @@
 
 package me.fallenbreath.tweakermore.impl.mod_tweaks.lmOriginOverride000;
 
+import fi.dy.masa.litematica.schematic.LitematicaSchematic;
+import fi.dy.masa.malilib.gui.Message;
+import fi.dy.masa.malilib.util.InfoUtils;
+import me.fallenbreath.tweakermore.config.TweakerMoreConfigs;
 import net.minecraft.core.BlockPos;
 
 public class LitematicaOriginOverrideGlobals
@@ -27,5 +31,13 @@ public class LitematicaOriginOverrideGlobals
 	public static final String ORIGIN_OVERRIDE_FLAG = "OriginOverride000";
 	public static final BlockPos POS_000 = new BlockPos(0, 0, 0);
 
-	public static final ThreadLocal<Boolean> IS_USER_LOADING_SCHEMATIC = ThreadLocal.withInitial(() -> false);
+	public static BlockPos getPlacementOrigin(LitematicaSchematic schematic, BlockPos origin)
+	{
+		if (TweakerMoreConfigs.LM_ORIGIN_OVERRIDE_000.getBooleanValue() && ((LitematicaSchematic000Origin)schematic).is000Origin$TKM())
+		{
+			InfoUtils.showGuiMessage(Message.MessageType.SUCCESS, "tweakermore.impl.lmOriginOverride000.placement_tweaked", schematic.getMetadata().getName());
+			return POS_000;
+		}
+		return origin;
+	}
 }

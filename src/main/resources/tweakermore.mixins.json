@@ -230,7 +230,6 @@
     "tweaks.mod_tweaks.lmMaterialListIgnoreStateMismatches.TaskCountBlocksPlacementMixin",
     "tweaks.mod_tweaks.lmOriginOverride000.GuiSchematicLoadButtonListenerMixin",
     "tweaks.mod_tweaks.lmOriginOverride000.LitematicaSchematicMixin",
-    "tweaks.mod_tweaks.lmOriginOverride000.SchematicPlacementMixin",
     "tweaks.mod_tweaks.lmOriginOverride000.TaskSaveSchematicMixin",
     "tweaks.mod_tweaks.lmOriginOverride000.WidgetSchematicEntryButtonListenerMixin",
     "tweaks.mod_tweaks.lmRemoveEntityCommand.CommandBoxAccessor",
