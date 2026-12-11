@@ -46,8 +46,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import java.util.List;
 
 /**
- * The implementation for mc [1.20, ~)
- * See subproject 1.14.4 or 1.15.2 for implementation for other version range
+ *           mc >= 26.4  : subproject 26.4
+ * 1.20.1 <= mc <  26.4  : subproject 1.20.1                 <--------
+ * 1.14.4 <  mc <  1.20.1: subproject 1.15.2 (main project)
+ *           mc <= 1.14.4: subproject 1.14.4
  */
 @Restriction(conflict = @Condition(value = ModIds.caxton, versionPredicates = "<0.3.0-beta.2"))
 @Mixin(AbstractSignEditScreen.class)

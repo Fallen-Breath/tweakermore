@@ -35,6 +35,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.function.Consumer;
 
+/**
+ * mc >= 26.4: subproject 26.4
+ * mc <  26.4: subproject 1.15.2 (main project)  <--------
+ */
 @Mixin(TextFieldHelper.class)
 public abstract class SelectionManagerMixin implements SelectionManagerInSignEditScreen
 {

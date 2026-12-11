@@ -25,18 +25,16 @@ import me.fallenbreath.conditionalmixin.api.annotation.Restriction;
 import me.fallenbreath.tweakermore.util.ModIds;
 import net.minecraft.client.gui.font.TextFieldHelper;
 import org.spongepowered.asm.mixin.Mixin;
-
-//#if MC < 11600
 import org.spongepowered.asm.mixin.gen.Accessor;
-//#endif
 
+/**
+ * mc >= 1.16: subproject 1.16.5
+ * mc <  1.16: subproject 1.15.2 (main project)  <--------
+ */
 @Restriction(conflict = @Condition(value = ModIds.caxton, versionPredicates = "<0.3.0-beta.2"))
 @Mixin(TextFieldHelper.class)
 public interface SelectionManagerAccessor
 {
-	// un-used since mc 1.16
-	//#if MC < 11600
 	@Accessor("maxWidth")
 	int getMaxLength();
-	//#endif
 }

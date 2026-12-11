@@ -31,6 +31,12 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+//#if MC >= 26.4
+//$$ import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
+//$$ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+//$$ import net.minecraft.client.input.KeyEvent;
+//#endif
+
 //#if MC >= 11903
 //$$ import net.minecraft.client.gui.screens.inventory.AbstractSignEditScreen;
 //#else
@@ -74,11 +80,27 @@ public abstract class SignEditScreenMixin
 		);
 	}
 
+	//#if MC >= 26.4
+	//$$ @WrapMethod(method = "keyPressed")
+	//$$ private boolean signEditScreenEscDiscard_trackEscapeKey(KeyEvent event, Operation<Boolean> original)
+	//$$ {
+	//$$ 	this.isClosedByEsc = event.isEscape();
+	//$$ 	try
+	//$$ 	{
+	//$$ 		return original.call(event);
+	//$$ 	}
+	//$$ 	finally
+	//$$ 	{
+	//$$ 		this.isClosedByEsc = false;
+	//$$ 	}
+	//$$ }
+	//#else
 	@Inject(method = "onClose", at = @At("HEAD"))
 	private void signEditScreenEscDiscard_rememberDontSyncOnEsc(CallbackInfo ci)
 	{
 		this.isClosedByEsc = true;
 	}
+	//#endif
 
 	@Inject(method = "removed", at = @At("HEAD"))
 	private void signEditScreenEscDiscard_rollbackIfFinishEditingDoesNotGetInvoked(CallbackInfo ci)

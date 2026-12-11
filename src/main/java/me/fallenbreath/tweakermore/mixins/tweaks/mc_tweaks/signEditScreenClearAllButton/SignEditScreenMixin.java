@@ -46,6 +46,10 @@ import net.minecraft.client.gui.screens.inventory.SignEditScreen;
 import fi.dy.masa.malilib.util.StringUtils;
 //#endif
 
+/**
+ * mc >= 26.4: subproject 26.4
+ * mc <  26.4: subproject 1.15.2 (main project)  <--------
+ */
 @Mixin(
 		//#if MC >= 1.19.3
 		//$$ AbstractSignEditScreen.class

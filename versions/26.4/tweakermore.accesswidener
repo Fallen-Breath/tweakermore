@@ -1,0 +1,4 @@
+accessWidener	v1	official
+
+accessible  class   net/minecraft/client/gui/GuiGraphicsExtractor$ScissorStack
+accessible  class   net/minecraft/client/gui/screens/inventory/AbstractSignEditScreen$SignLineEditBox
