@@ -185,27 +185,28 @@ public abstract class WidgetListConfigOptionMixin extends WidgetConfigOptionBase
 				StringUtils.translate("tweakermore.gui.trigger_button.text"),
 				StringUtils.translate("tweakermore.gui.trigger_button.hover", config.getName())
 		);
-		IButtonActionListener triggerListener = (button, mouseButton) -> {
+		this.addButton(triggerButton, (button, mouseButton) -> {
 			IHotkeyCallback callback = ((KeybindMultiAccessor)keybind).getCallback$TKM();
-			if (callback == null)
+			if (callback != null)
 			{
-				return;
+				KeyAction activateOn = keybind.getSettings().getActivateOn();
+				if (activateOn == KeyAction.BOTH || activateOn == KeyAction.PRESS)
+				{
+					callback.onKeyAction(KeyAction.PRESS, keybind);
+				}
+				if (activateOn == KeyAction.BOTH || activateOn == KeyAction.RELEASE)
+				{
+					callback.onKeyAction(KeyAction.RELEASE, keybind);
+				}
+				if (config instanceof TweakerMoreIConfigBase)
+				{
+					((TweakerMoreIConfigBase)config).updateStatisticOnUse();
+				}
 			}
-			KeyAction activateOn = keybind.getSettings().getActivateOn();
-			if (activateOn == KeyAction.BOTH || activateOn == KeyAction.PRESS)
-			{
-				callback.onKeyAction(KeyAction.PRESS, keybind);
-			}
-			if (activateOn == KeyAction.BOTH || activateOn == KeyAction.RELEASE)
-			{
-				callback.onKeyAction(KeyAction.RELEASE, keybind);
-			}
-			if (config instanceof TweakerMoreIConfigBase)
-			{
-				((TweakerMoreIConfigBase)config).updateStatisticOnUse();
-			}
-		};
-		this.addButton(triggerButton, triggerListener);
+			//#if MC >= 26.4
+			//$$ return true;
+			//#endif
+		});
 
 		x += triggerBtnWidth + 2;
 		configWidth -= triggerBtnWidth + 2 + 22;

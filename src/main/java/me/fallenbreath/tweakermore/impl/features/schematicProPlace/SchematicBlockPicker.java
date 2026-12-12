@@ -24,7 +24,6 @@ import fi.dy.masa.litematica.data.DataManager;
 import fi.dy.masa.litematica.util.InventoryUtils;
 import fi.dy.masa.litematica.util.ItemUtils;
 import fi.dy.masa.litematica.world.SchematicWorldHandler;
-import fi.dy.masa.malilib.gui.GuiBase;
 import fi.dy.masa.malilib.util.LayerRange;
 import me.fallenbreath.tweakermore.util.FabricUtils;
 import me.fallenbreath.tweakermore.util.ModIds;
@@ -36,6 +35,12 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+
+//#if MC >= 26.4
+//$$ import static fi.dy.masa.malilib.util.input.InputUtils.isCtrlDown;
+//#else
+import static fi.dy.masa.malilib.gui.GuiBase.isCtrlDown;
+//#endif
 
 //#if MC >= 11600
 //$$ import fi.dy.masa.litematica.config.Configs;
@@ -71,7 +76,7 @@ public class SchematicBlockPicker
 
 			if (!stack.isEmpty())
 			{
-				boolean alreadyHolding = !GuiBase.isCtrlDown() && fi.dy.masa.malilib.util.InventoryUtils.areStacksEqual(stack, mc.player.getMainHandItem());
+				boolean alreadyHolding = !isCtrlDown() && fi.dy.masa.malilib.util.InventoryUtils.areStacksEqual(stack, mc.player.getMainHandItem());
 				if (!alreadyHolding)
 				{
 					pickSchematicBlock(mc, pos, schematicWorld, stack);
@@ -98,7 +103,7 @@ public class SchematicBlockPicker
 		if (mc.player.abilities.instabuild)
 		{
 			BlockEntity te = schematicWorld.getBlockEntity(pos);
-			if (GuiBase.isCtrlDown() && te != null && mc.level.isEmptyBlock(pos))
+			if (isCtrlDown() && te != null && mc.level.isEmptyBlock(pos))
 			{
 				ItemUtils.storeTEInStack(stack, te);
 			}

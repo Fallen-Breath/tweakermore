@@ -28,7 +28,11 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
 import org.jetbrains.annotations.Nullable;
 
+//#if MC >= 1.18
+//$$ import java.time.Duration;
+//#else
 import java.util.concurrent.TimeUnit;
+//#endif
 
 public final class SignPlacementTracker implements IWorldLoadListener
 {
@@ -36,7 +40,11 @@ public final class SignPlacementTracker implements IWorldLoadListener
 
 	private final Cache<BlockPos, Boolean> placements = CacheBuilder.newBuilder()
 			.maximumSize(64)
+			//#if MC >= 1.18
+			//$$ .expireAfterWrite(Duration.ofSeconds(10))
+			//#else
 			.expireAfterWrite(10, TimeUnit.SECONDS)
+			//#endif
 			.build();
 
 	private SignPlacementTracker()

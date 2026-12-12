@@ -24,7 +24,6 @@ import me.fallenbreath.tweakermore.config.TweakerMoreConfigs;
 import me.fallenbreath.tweakermore.mixins.tweaks.features.schematicProPlace.CoralBlockAccessor;
 import me.fallenbreath.tweakermore.mixins.tweaks.features.schematicProPlace.CoralFanBlockAccessor;
 import me.fallenbreath.tweakermore.mixins.tweaks.features.schematicProPlace.CoralWallFanBlockAccessor;
-import net.minecraft.tags.FluidTags;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -32,6 +31,12 @@ import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockState;
 
 import java.util.Optional;
+
+//#if MC >= 26.4
+//$$ import net.minecraft.world.level.material.Fluids;
+//#else
+import net.minecraft.tags.FluidTags;
+//#endif
 
 public class LooseCaseChecker
 {
@@ -117,7 +122,11 @@ public class LooseCaseChecker
 	 */
 	private static boolean checkIce(BlockState schematicState, Block blockToPlace)
 	{
+		//#if MC >= 26.4
+		//$$ return blockToPlace instanceof IceBlock && schematicState.getFluidState().is(Fluids.WATER);
+		//#else
 		return blockToPlace instanceof IceBlock && schematicState.getFluidState().is(FluidTags.WATER);
+		//#endif
 	}
 
 	/*

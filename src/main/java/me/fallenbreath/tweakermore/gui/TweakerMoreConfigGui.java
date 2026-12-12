@@ -30,7 +30,6 @@ import fi.dy.masa.malilib.gui.GuiConfigsBase;
 import fi.dy.masa.malilib.gui.GuiTextFieldGeneric;
 import fi.dy.masa.malilib.gui.button.ButtonGeneric;
 import fi.dy.masa.malilib.gui.button.ConfigButtonKeybind;
-import fi.dy.masa.malilib.gui.button.IButtonActionListener;
 import fi.dy.masa.malilib.gui.widgets.WidgetBase;
 import fi.dy.masa.malilib.gui.widgets.WidgetSearchBar;
 import fi.dy.masa.malilib.gui.widgets.WidgetSearchBarConfigs;
@@ -256,8 +255,12 @@ public class TweakerMoreConfigGui extends GuiConfigsBase
 		ButtonGeneric button = new ButtonGeneric(x, y, -1, 20, category.getDisplayName());
 		button.setEnabled(SETTING.category != category);
 		button.setHoverStrings(category.getDescription());
-		IButtonActionListener listener = (b, mb) -> this.setDisplayParameter(SETTING.category, category, () -> SETTING.category = category, false);
-		this.addButton(button, listener);
+		this.addButton(button, (b, mb) -> {
+			this.setDisplayParameter(SETTING.category, category, () -> SETTING.category = category, false);
+			//#if MC >= 26.4
+			//$$ return true;
+			//#endif
+		});
 		return button.getWidth() + 2;
 	}
 
