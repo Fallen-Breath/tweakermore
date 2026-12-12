@@ -625,7 +625,7 @@ tweakermore:
       .: disableHorizonShadingRendering
       comment: |-
         Prevent the horizon from turning dark when you are nearby the world's bottom y
-        See also: option @option#disableDarkSkyRendering@
+        See also: option @option#disableDarkSkyRendering@, @option#disableSkyOccluder@
       pretty_name: Disable Horizon Shading Rendering
     disableInventoryScreenPlayerModelRendering:
       .: disableInventoryScreenPlayerModelRendering
@@ -664,6 +664,12 @@ tweakermore:
         Disable the text length limit based on character width when editing or rendering a sign block
         A red exclamation mark will be shown on the left side when the limit is exceeded during the editing of the sign
       pretty_name: Disable Sign Text Length Limit
+    disableSkyOccluder:
+      .: disableSkyOccluder
+      comment: |-
+        Disable the fog-colored overlay that hides the sun, moon and stars below the horizon
+        See also: option @option#disableHorizonShadingRendering@
+      pretty_name: Disable Sky Occluder
     disableSlimeBlockBouncing:
       .: disableSlimeBlockBouncing
       comment: |-

@@ -1543,6 +1543,9 @@ schematicBlockPlacement的严格模式
 - 分类: MC修改
 - 类型: 带热键布尔值 (禁用)
 - 默认值: *无快捷键*, `false`
+- 模组约束:
+  - 依赖模组:
+    - Minecraft (`minecraft`) `<26.4`
 
 ![disableDarkSkyRendering](assets/disableDarkSkyRendering.png)
 
@@ -1632,7 +1635,7 @@ schematicBlockPlacement的严格模式
 
 阻止地平线在玩家接近世界最低y值时变暗的渲染效果
 
-另见: 选项禁用天空渲染变暗
+另见: 选项禁用天空渲染变暗、禁用天空遮罩
 
 - 分类: MC修改
 - 类型: 带热键布尔值 (禁用)
@@ -1720,6 +1723,20 @@ schematicBlockPlacement的严格模式
     - Caxton (`caxton`) `<0.3.0-beta.2`
 
 ![disableSignTextLengthLimit](assets/disableSignTextLengthLimit.png)
+
+
+### 禁用天空遮罩 (disableSkyOccluder)
+
+禁用天空下半部分的雾色遮罩，使地平线以下的太阳、月亮和星星可见
+
+另见: 选项禁用地平线渲染变暗
+
+- 分类: MC修改
+- 类型: 带热键布尔值 (禁用)
+- 默认值: *无快捷键*, `false`
+- 模组约束:
+  - 依赖模组:
+    - Minecraft (`minecraft`) `>=26.4`
 
 
 ### 禁用史莱姆方块弹跳 (disableSlimeBlockBouncing)

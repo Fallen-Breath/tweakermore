@@ -625,7 +625,7 @@ tweakermore:
       .: 禁用地平线渲染变暗
       comment: |-
         阻止地平线在玩家接近世界最低y值时变暗的渲染效果
-        另见: 选项@option#disableDarkSkyRendering@
+        另见: 选项@option#disableDarkSkyRendering@、@option#disableSkyOccluder@
       pretty_name: 禁用地平线渲染变暗
     disableInventoryScreenPlayerModelRendering:
       .: 禁用物品栏界面玩家模型渲染
@@ -664,6 +664,12 @@ tweakermore:
         禁用在编辑或渲染告示牌时，告示牌基于字符长度的文本长度限制
         在编辑告示牌过程中，超出限制长度时，文本左侧会显示红色感叹号
       pretty_name: 禁用告示牌文本长度限制
+    disableSkyOccluder:
+      .: 禁用天空遮罩
+      comment: |-
+        禁用天空下半部分的雾色遮罩，使地平线以下的太阳、月亮和星星可见
+        另见: 选项@option#disableHorizonShadingRendering@
+      pretty_name: 禁用天空遮罩
     disableSlimeBlockBouncing:
       .: 禁用史莱姆方块弹跳
       comment: |-

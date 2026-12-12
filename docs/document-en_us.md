@@ -1547,6 +1547,9 @@ See also: option disableHorizonShadingRendering
 - Category: MC Tweaks
 - Type: hotkey togglable boolean (Disable)
 - Default value: *no hotkey*, `false`
+- Mod restrictions:
+  - Required mods:
+    - Minecraft (`minecraft`) `<26.4`
 
 ![disableDarkSkyRendering](assets/disableDarkSkyRendering.png)
 
@@ -1636,7 +1639,7 @@ Disable honey block effects such as "slowdown", "cannot jump"
 
 Prevent the horizon from turning dark when you are nearby the world's bottom y
 
-See also: option disableDarkSkyRendering
+See also: option disableDarkSkyRendering, disableSkyOccluder
 
 - Category: MC Tweaks
 - Type: hotkey togglable boolean (Disable)
@@ -1724,6 +1727,20 @@ A red exclamation mark will be shown on the left side when the limit is exceeded
     - Caxton (`caxton`) `<0.3.0-beta.2`
 
 ![disableSignTextLengthLimit](assets/disableSignTextLengthLimit.png)
+
+
+### disableSkyOccluder
+
+Disable the fog-colored overlay that hides the sun, moon and stars below the horizon
+
+See also: option disableHorizonShadingRendering
+
+- Category: MC Tweaks
+- Type: hotkey togglable boolean (Disable)
+- Default value: *no hotkey*, `false`
+- Mod restrictions:
+  - Required mods:
+    - Minecraft (`minecraft`) `>=26.4`
 
 
 ### disableSlimeBlockBouncing

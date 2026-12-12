@@ -133,6 +133,7 @@
     "tweaks.mc_tweaks.disableSignTextLengthLimit.SignBlockEntityRenderer_optifineMixin",
     "tweaks.mc_tweaks.disableSignTextLengthLimit.SignBlockEntityRendererMixin",
     "tweaks.mc_tweaks.disableSignTextLengthLimit.SignEditScreenMixin",
+    "tweaks.mc_tweaks.disableSkyOccluder.SkyRendererMixin",
     "tweaks.mc_tweaks.disableSlimeBlockBouncing.BedBlockMixin",
     "tweaks.mc_tweaks.disableSlimeBlockBouncing.EntityMixin",
     "tweaks.mc_tweaks.disableSlimeBlockBouncing.SlimeBlockMixin",
