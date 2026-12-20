@@ -61,7 +61,11 @@ public abstract class WidgetListConfigOptionMixin extends WidgetConfigOptionBase
 			method = "addConfigOption",
 			at = @At(
 					value = "INVOKE",
+					//#if MC >= 26.4.1
+					//$$ target = "Lfi/dy/masa/malilib/gui/widgets/WidgetConfigOption;addLabel(IIIII[Ljava/lang/String;)Lfi/dy/masa/malilib/gui/widgets/WidgetLabel;",
+					//#else
 					target = "Lfi/dy/masa/malilib/gui/widgets/WidgetConfigOption;addLabel(IIIII[Ljava/lang/String;)V",
+					//#endif
 					remap = false
 			),
 			remap = false
