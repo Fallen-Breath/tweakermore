@@ -2323,6 +2323,15 @@ Display potion information of items in the tooltip of shulker box items
 ![shulkerBoxTooltipPotionInfoHint](assets/shulkerBoxTooltipPotionInfoHint-en_us.png)
 
 
+### shulkerBoxTooltipSignalStrengthHint
+
+Display the comparator signal strength in the tooltip of shulker box items
+
+- Category: MC Tweaks
+- Type: boolean (Generic)
+- Default value: `false`
+
+
 ### signEditingRequireHotkey
 
 Hold the hotkey when right-clicking an existing sign to edit its text

@@ -2317,6 +2317,15 @@ FOV覆盖的开关
 ![shulkerBoxTooltipPotionInfoHint](assets/shulkerBoxTooltipPotionInfoHint-zh_cn.png)
 
 
+### 潜影盒物品信号强度提示 (shulkerBoxTooltipSignalStrengthHint)
+
+在潜影盒物品的工具提示中显示其比较器信号强度
+
+- 分类: MC修改
+- 类型: 布尔值 (通用)
+- 默认值: `false`
+
+
 ### 编辑告示牌需要快捷键 (signEditingRequireHotkey)
 
 右键已有告示牌时，需要按住快捷键才能编辑文字

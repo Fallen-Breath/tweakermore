@@ -20,22 +20,35 @@
 
 package me.fallenbreath.tweakermore.impl.mc_tweaks.rightAlignedTooltipHints.provider;
 
+import com.google.common.collect.ImmutableList;
 import me.fallenbreath.tweakermore.config.TweakerMoreConfigs;
 import me.fallenbreath.tweakermore.util.InventoryUtils;
 import me.fallenbreath.tweakermore.util.Messenger;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.NonNullList;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.SimpleContainer;
+import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
+import org.jetbrains.annotations.Nullable;
 
+import java.util.List;
+import java.util.Objects;
 import java.util.function.Consumer;
+import java.util.stream.Collectors;
 
 public class ContainerTooltipHintProvider implements TooltipHintProvider
 {
+	private static final List<ContainerHint> HINTS = ImmutableList.of(
+			new FillLevelHint(),
+			new SignalStrengthHint()
+	);
+
 	@Override
 	public void appendHints(ItemStack itemStack, Consumer<Component> consumer)
 	{
-		if (!TweakerMoreConfigs.SHULKER_BOX_TOOLTIP_FILL_LEVEL_HINT.getBooleanValue())
+		List<ContainerHint> hints = HINTS.stream().filter(ContainerHint::isEnabled).collect(Collectors.toList());
+		if (hints.isEmpty())
 		{
 			return;
 		}
@@ -52,14 +65,62 @@ public class ContainerTooltipHintProvider implements TooltipHintProvider
 			return;
 		}
 
-		double sum = 0;
-		for (ItemStack stack : stackList)
+		hints.stream().
+				map(hint -> hint.build(stackList, slotAmount)).
+				filter(Objects::nonNull).
+				forEach(consumer);
+	}
+
+	private interface ContainerHint
+	{
+		boolean isEnabled();
+
+		@Nullable
+		Component build(NonNullList<ItemStack> items, int slotAmount);
+	}
+
+	private static class FillLevelHint implements ContainerHint
+	{
+		@Override
+		public boolean isEnabled()
 		{
-			sum += 1.0D * stack.getCount() / stack.getMaxStackSize();
+			return TweakerMoreConfigs.SHULKER_BOX_TOOLTIP_FILL_LEVEL_HINT.getBooleanValue();
 		}
 
-		double ratio = sum / slotAmount;
-		ChatFormatting color = ratio >= 1.0D ? ChatFormatting.DARK_GREEN : ChatFormatting.GRAY;
-		consumer.accept(Messenger.s(String.format("%.2f%%", 100 * ratio), color));
+		@Override
+		public Component build(NonNullList<ItemStack> items, int slotAmount)
+		{
+			double sum = 0;
+			for (ItemStack stack : items)
+			{
+				sum += 1.0D * stack.getCount() / stack.getMaxStackSize();
+			}
+
+			double ratio = sum / slotAmount;
+			ChatFormatting color = ratio >= 1.0D ? ChatFormatting.DARK_GREEN : ChatFormatting.GRAY;
+			return Messenger.s(String.format("%.2f%%", 100 * ratio), color);
+		}
+	}
+
+	private static class SignalStrengthHint implements ContainerHint
+	{
+		@Override
+		public boolean isEnabled()
+		{
+			return TweakerMoreConfigs.SHULKER_BOX_TOOLTIP_SIGNAL_STRENGTH_HINT.getBooleanValue();
+		}
+
+		@Override
+		@Nullable
+		public Component build(NonNullList<ItemStack> items, int slotAmount)
+		{
+			SimpleContainer container = new SimpleContainer(items.toArray(new ItemStack[slotAmount]));
+			int signalStrength = AbstractContainerMenu.getRedstoneSignalFromContainer(container);
+			if (signalStrength == 0)
+			{
+				return null;
+			}
+			return Messenger.s("ss " + signalStrength, ChatFormatting.GRAY);
+		}
 	}
 }

@@ -745,6 +745,9 @@ public class TweakerMoreConfigs
 	public static final TweakerMoreConfigBoolean SHULKER_BOX_TOOLTIP_POTION_INFO_HINT = newConfigBoolean("shulkerBoxTooltipPotionInfoHint", false);
 
 	@Config(type = Config.Type.GENERIC, category = Config.Category.MC_TWEAKS)
+	public static final TweakerMoreConfigBoolean SHULKER_BOX_TOOLTIP_SIGNAL_STRENGTH_HINT = newConfigBoolean("shulkerBoxTooltipSignalStrengthHint", false);
+
+	@Config(type = Config.Type.GENERIC, category = Config.Category.MC_TWEAKS)
 	public static final TweakerMoreConfigBoolean SIGN_EDIT_SCREEN_CANCEL_BUTTON = newConfigBoolean("signEditScreenCancelButton", false);
 
 	@Config(type = Config.Type.GENERIC, category = Config.Category.MC_TWEAKS)

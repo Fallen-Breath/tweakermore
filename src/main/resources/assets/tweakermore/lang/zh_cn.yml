@@ -895,6 +895,9 @@ tweakermore:
     shulkerBoxTooltipPotionInfoHint:
       .: 潜影盒物品药水提示
       comment: 在潜影盒物品的工具提示中显示物品提供的药水效果
+    shulkerBoxTooltipSignalStrengthHint:
+      .: 潜影盒物品信号强度提示
+      comment: 在潜影盒物品的工具提示中显示其比较器信号强度
     signEditScreenCancelButton:
       .: 告示牌编辑界面取消按钮
       comment: 在标牌编辑界面添加一个取消按钮，用于取消编辑并丢弃所有更改

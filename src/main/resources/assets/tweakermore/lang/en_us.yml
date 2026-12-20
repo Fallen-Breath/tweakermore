@@ -896,6 +896,9 @@ tweakermore:
     shulkerBoxTooltipPotionInfoHint:
       .: shulkerBoxTooltipPotionInfoHint
       comment: Display potion information of items in the tooltip of shulker box items
+    shulkerBoxTooltipSignalStrengthHint:
+      .: shulkerBoxTooltipSignalStrengthHint
+      comment: Display the comparator signal strength in the tooltip of shulker box items
     signEditScreenCancelButton:
       .: signEditScreenCancelButton
       comment: Add a cancel button to the sign edit screen that cancels the editing and discard all changes
