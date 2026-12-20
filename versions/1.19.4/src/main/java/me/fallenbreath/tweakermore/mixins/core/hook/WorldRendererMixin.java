@@ -39,8 +39,10 @@ import com.mojang.blaze3d.vertex.PoseStack;
 /**
  * mc1.19.4-: subproject 1.15.2 (main project)
  * mc1.19.4+: subproject 1.19.4        <--------
+ * <p>
+ * Inject before iris$endLevelRender (priority 1000) so it's called before iris's finalizeLevelRendering
  */
-@Mixin(LevelRenderer.class)
+@Mixin(value = LevelRenderer.class, priority = 900)
 public abstract class WorldRendererMixin
 {
 	// around the renderChunkDebugInfo method call, before the matrixStack.pop() (matrixStack == RenderSystem.getModelViewStack())
