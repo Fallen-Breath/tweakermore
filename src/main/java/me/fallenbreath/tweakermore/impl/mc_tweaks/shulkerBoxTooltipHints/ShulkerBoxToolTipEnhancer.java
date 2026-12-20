@@ -21,23 +21,14 @@
 package me.fallenbreath.tweakermore.impl.mc_tweaks.shulkerBoxTooltipHints;
 
 import com.google.common.collect.ImmutableList;
-import me.fallenbreath.tweakermore.config.TweakerMoreConfigs;
 import me.fallenbreath.tweakermore.impl.mc_tweaks.shulkerBoxTooltipHints.builder.PotionHintBuilder;
 import me.fallenbreath.tweakermore.impl.mc_tweaks.shulkerBoxTooltipHints.builder.EnchantmentHintBuilder;
 import me.fallenbreath.tweakermore.impl.mc_tweaks.shulkerBoxTooltipHints.builder.AbstractHintBuilder;
-import me.fallenbreath.tweakermore.util.GameUtils;
-import me.fallenbreath.tweakermore.util.InventoryUtils;
-import me.fallenbreath.tweakermore.util.Messenger;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.Font;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.network.chat.Component;
-import net.minecraft.core.NonNullList;
-import net.minecraft.ChatFormatting;
 
 import java.util.List;
 import java.util.Objects;
-import java.util.function.ToIntFunction;
 
 //#if MC >= 12006
 //$$ import net.minecraft.world.item.Item;
@@ -75,73 +66,5 @@ public class ShulkerBoxToolTipEnhancer
 				)).
 				filter(Objects::nonNull).
 				forEach(text::append);
-	}
-
-	public static void applyFillLevelHint(ItemStack skulker, List<Component> tooltip)
-	{
-		if (!GameUtils.isOnRenderThread())
-		{
-			// Do nothing in case it's called from non-render thread by whatever mod
-			// see also: https://github.com/Fallen-Breath/tweakermore/issues/138
-			return;
-		}
-		if (!TweakerMoreConfigs.SHULKER_BOX_TOOLTIP_FILL_LEVEL_HINT.getBooleanValue())
-		{
-			return;
-		}
-		if (tooltip.isEmpty())
-		{
-			return;
-		}
-
-		int slotAmount = InventoryUtils.getInventorySlotAmount(skulker);
-		if (slotAmount == -1)
-		{
-			return;
-		}
-
-		NonNullList<ItemStack> stackList = fi.dy.masa.malilib.util.InventoryUtils.getStoredItems(skulker, slotAmount);
-		if (stackList.isEmpty())
-		{
-			return;
-		}
-
-		double sum = 0;
-		for (ItemStack stack : stackList)
-		{
-			sum += 1.0D * stack.getCount() / stack.getMaxStackSize();
-		}
-
-		double ratio = sum / slotAmount;
-		ChatFormatting color = ratio >= 1.0D ? ChatFormatting.DARK_GREEN : ChatFormatting.GRAY;
-		Component fillLevelText = Messenger.s(String.format("%.2f%%", 100 * ratio), color);
-
-		// let fillLevelText be rendered right-aligned
-		String spacing = " ";
-		Component firstLine = Messenger.c(tooltip.get(0), spacing, fillLevelText);
-		Font textRenderer = Minecraft.getInstance().font;
-
-		ToIntFunction<Component> textLenCalc = text ->
-				//#if MC >= 11600
-				//$$ textRenderer.width(text);
-				//#else
-				textRenderer.width(text.getColoredString());
-				//#endif
-
-		int maxWidth = tooltip.stream().mapToInt(textLenCalc).max().orElse(0);
-
-		while (true)
-		{
-			List<Component> siblings = firstLine.getSiblings();
-			spacing += " ";
-			Component prevSpacing = siblings.get(1);
-			siblings.set(1, Messenger.s(spacing));
-			if (textLenCalc.applyAsInt(firstLine) > maxWidth)
-			{
-				siblings.set(1, prevSpacing);  // rollback
-				break;
-			}
-		}
-		tooltip.set(0, firstLine);
 	}
 }

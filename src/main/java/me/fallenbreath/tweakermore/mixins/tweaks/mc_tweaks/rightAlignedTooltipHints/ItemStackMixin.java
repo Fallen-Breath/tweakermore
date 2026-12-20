@@ -18,11 +18,11 @@
  * along with TweakerMore.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-package me.fallenbreath.tweakermore.mixins.tweaks.features.shulkerTooltipFillLevelHint;
+package me.fallenbreath.tweakermore.mixins.tweaks.mc_tweaks.rightAlignedTooltipHints;
 
-import me.fallenbreath.tweakermore.impl.mc_tweaks.shulkerBoxTooltipHints.ShulkerBoxToolTipEnhancer;
-import net.minecraft.world.item.ItemStack;
+import me.fallenbreath.tweakermore.impl.mc_tweaks.rightAlignedTooltipHints.RightAlignedTooltipHintManager;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -34,8 +34,8 @@ import java.util.List;
 public abstract class ItemStackMixin
 {
 	@Inject(method = "getTooltipLines", at = @At("TAIL"))
-	private void shulkerTooltipFillLevelHint_doApply(CallbackInfoReturnable<List<Component>> cir)
+	private void rightAlignedTooltipHints_doApply(CallbackInfoReturnable<List<Component>> cir)
 	{
-		ShulkerBoxToolTipEnhancer.applyFillLevelHint((ItemStack)(Object)this, cir.getReturnValue());
+		RightAlignedTooltipHintManager.apply((ItemStack)(Object)this, cir.getReturnValue());
 	}
 }

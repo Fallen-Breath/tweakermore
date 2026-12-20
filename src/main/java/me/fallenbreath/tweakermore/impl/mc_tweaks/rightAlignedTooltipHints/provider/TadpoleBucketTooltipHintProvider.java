@@ -18,9 +18,12 @@
  * along with TweakerMore.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-package me.fallenbreath.tweakermore.impl.mc_tweaks.tadpoleBucketTooltipHints;
+package me.fallenbreath.tweakermore.impl.mc_tweaks.rightAlignedTooltipHints.provider;
 
-public class TadpoleBucketToolTipEnhancer
+/**
+ * mc >= 1.19: subproject 1.19.4
+ * mc <  1.19: subproject 1.15.2 (main project)  <--------
+ */
+public abstract class TadpoleBucketTooltipHintProvider implements TooltipHintProvider
 {
-	// impl in mc 1.19
 }

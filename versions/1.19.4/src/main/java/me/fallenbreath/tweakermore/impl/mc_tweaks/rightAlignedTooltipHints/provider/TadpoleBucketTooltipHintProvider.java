@@ -18,71 +18,42 @@
  * along with TweakerMore.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-package me.fallenbreath.tweakermore.impl.mc_tweaks.tadpoleBucketTooltipHints;
+package me.fallenbreath.tweakermore.impl.mc_tweaks.rightAlignedTooltipHints.provider;
 
 import me.fallenbreath.tweakermore.config.TweakerMoreConfigs;
-import me.fallenbreath.tweakermore.util.GameUtils;
 import me.fallenbreath.tweakermore.util.Messenger;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.Font;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.animal.frog.Tadpole;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 
-import java.util.List;
+import java.util.function.Consumer;
 
 //#if MC >= 12006
 //$$ import net.minecraft.core.component.DataComponents;
 //$$ import net.minecraft.world.item.component.CustomData;
 //#endif
 
-public class TadpoleBucketToolTipEnhancer
+/**
+ * mc >= 1.19: subproject 1.19.4                 <--------
+ * mc <  1.19: subproject 1.15.2 (main project)
+ */
+public class TadpoleBucketTooltipHintProvider implements TooltipHintProvider
 {
-	public static void applyLeftTimeHint(ItemStack bucket, List<Component> tooltip)
+	@Override
+	public void appendHints(ItemStack bucket, Consumer<Component> consumer)
 	{
-		if (!GameUtils.isOnRenderThread())
-		{
-			// Do nothing in case it's called from non-render thread by whatever mod
-			// see also: https://github.com/Fallen-Breath/tweakermore/issues/138
-			return;
-		}
-		if (!TweakerMoreConfigs.TADPOLE_BUCKET_GROWTH_LEFT_TIME.getBooleanValue())
-		{
-			return;
-		}
-		if (tooltip.isEmpty())
+		if (!bucket.is(Items.TADPOLE_BUCKET) || !TweakerMoreConfigs.TADPOLE_BUCKET_GROWTH_LEFT_TIME.getBooleanValue())
 		{
 			return;
 		}
 
 		int ticks = getTadpoleLeftTicks(bucket);
 		String time = formatTicksToMinuteSecond(ticks);
-
-		Component timeText = Messenger.s(time, ChatFormatting.GRAY);
-
-		// let timeText be rendered right-aligned
-		String spacing = " ";
-		Component firstLine = Messenger.c(tooltip.get(0), spacing, timeText);
-		Font textRenderer = Minecraft.getInstance().font;
-
-		int maxWidth = tooltip.stream().mapToInt(textRenderer::width).max().orElse(0);
-
-		while (true)
-		{
-			List<Component> siblings = firstLine.getSiblings();
-			spacing += " ";
-			Component prevSpacing = siblings.get(1);
-			siblings.set(1, Messenger.s(spacing));
-			if (textRenderer.width(firstLine) > maxWidth)
-			{
-				siblings.set(1, prevSpacing);  // rollback
-				break;
-			}
-		}
-		tooltip.set(0, firstLine);
+		consumer.accept(Messenger.s(time, ChatFormatting.GRAY));
 	}
 
 	private static int getTadpoleLeftTicks(ItemStack bucket)
