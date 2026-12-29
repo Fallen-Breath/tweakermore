@@ -30,7 +30,19 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 
-@Restriction(require = @Condition(ModIds.litematica))
+@Restriction(require = @Condition(
+		value = ModIds.litematica,
+		// Litematica versions where SchematicPlacement#createFor is still called directly in the button callback.
+		// Since Litematica 0.26.18 / 0.27.16 / 0.28.10 / 0.29.3 / 0.30.3, creation moved to schematicLoadPostAction,
+		// which is handled by GuiSchematicLoadButtonListenerPostActionMixin
+		versionPredicates = {
+				"<0.26.18",
+				">=0.27.0 <0.27.16",
+				">=0.28.0 <0.28.10",
+				">=0.29.0 <0.29.3",
+				">=0.30.0 <0.30.3"
+		}
+))
 @Mixin(targets = "fi.dy.masa.litematica.gui.GuiSchematicLoad$ButtonListener")
 public abstract class GuiSchematicLoadButtonListenerMixin
 {
