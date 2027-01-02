@@ -35,8 +35,8 @@ import org.spongepowered.asm.mixin.injection.ModifyArg;
 public abstract class GuiSchematicLoadButtonListenerMixin
 {
 	@ModifyArg(
-			//#if MC >= 26.4
-			//$$ method = "handleAction",
+			//#if MC >= 1.21.11
+			//$$ method = "schematicLoadPostAction",
 			//#else
 			method = "actionPerformedWithButton",
 			//#endif
